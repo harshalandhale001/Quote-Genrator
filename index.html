@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote Generator</title>
+  <style>
+    body { font-family: Arial; max-width: 400px; margin: 80px auto; padding: 0 16px; text-align: center; }
+    #quote { font-size: 24px; min-height: 80px; }
+    button { font-size: 18px; padding: 10px 20px; }
+  </style>
+</head>
+<body>
+  <h1>Daily Motivation</h1>
+  <p id="quote">Click the button!</p>
+  <button onclick="newQuote()">New Quote</button>
+
+<script>
+  const quotes = [
+    "Small steps every day add up.",
+    "Every expert was once a beginner.",
+    "Mistakes show you what to learn next.",
+    "Done is a great place to start.",
+    "Keep going, you are learning.",
+    "Practice makes progress.",
+    "Build first, improve later.",
+    "One bug fixed is one lesson learned."
+  ];
+
+  const colors = ["#fde2e4", "#e2ecfd", "#e2fde6", "#fdf6d8", "#eee2fd"];
+
+  function randomItem(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function newQuote() {
+    document.getElementById("quote").textContent = randomItem(quotes);
+    document.body.style.background = randomItem(colors);
+  }
+</script>
+</body>
+</html>
